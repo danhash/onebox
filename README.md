@@ -9,6 +9,7 @@ Paste anything into one box. Onebox classifies it and does the useful thing:
 - **Color** — HEX, RGB, CMYK, HSL
 - **CIDR** — IPv4 networks, mask form (`10.0.0.1 255.255.255.0`)
 - **METAR** — ICAO lookup + decode (live fetch through the tiny Python server or CORS)
+- **JWT / Base64 / JSON / UUID / HTML entities / Unix time**
 
 If you allow clipboard access, a **paste** can write the result straight back to the clipboard (cleaned URL, decoded string, hex color, math result). Firefox is a first-class target: use `http://127.0.0.1:8765/` rather than `file://`.
 

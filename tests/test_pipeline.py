@@ -129,6 +129,41 @@ class TestMetar(unittest.TestCase):
         self.assertIn("24", decoded["temperature"])
 
 
+class TestExtra(unittest.TestCase):
+    def test_json(self) -> None:
+        hits = [h for h in run('{"a":1}') if h.kind == "json"]
+        self.assertTrue(hits)
+        self.assertIn("\n", hits[0].copy or "")
+
+    def test_timestamp(self) -> None:
+        hits = [h for h in run("1700000000") if h.kind == "timestamp"]
+        self.assertTrue(hits)
+        self.assertTrue((hits[0].copy or "").startswith("2023-"))
+
+    def test_jwt(self) -> None:
+        import base64
+        import json as jsonlib
+
+        def b64url(obj: dict) -> str:
+            raw = jsonlib.dumps(obj, separators=(",", ":")).encode("utf-8")
+            return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+
+        token = f"{b64url({'alg': 'none', 'typ': 'JWT'})}.{b64url({'sub': 'abc'})}."
+        hits = [h for h in run(token) if h.kind == "jwt"]
+        self.assertTrue(hits)
+        self.assertIn("abc", hits[0].copy or "")
+
+    def test_html(self) -> None:
+        hits = [h for h in run("a&amp;b") if h.kind == "html"]
+        self.assertTrue(hits)
+        self.assertEqual(hits[0].copy, "a&b")
+
+    def test_uuid(self) -> None:
+        hits = [h for h in run("550e8400-e29b-41d4-a716-446655440000") if h.kind == "uuid"]
+        self.assertTrue(hits)
+        self.assertIn("4", hits[0].summary)
+
+
 class TestEmpty(unittest.TestCase):
     def test_blank(self) -> None:
         self.assertEqual(run("  "), [])
