@@ -12,6 +12,7 @@ One centered textarea. User types or pastes. Detectors run locally. Primary tran
 - Call `eval` on user input (Python uses `ast`; JS has a parser in `src/lib/math.js`)
 - Scrape FedEx HTML; link to their tracker
 - Commit secrets
+- Commit personal names, emails, account handles, hostnames, or home-directory paths
 
 ## Parity
 

@@ -5,7 +5,6 @@ description = "Paste anything: math, tracking, Gravatar, colors, URL tools, CIDR
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
-authors = [{ name = "danhash" }]
 
 [project.scripts]
 onebox = "onebox.cli:main"

@@ -39,8 +39,6 @@ python tools/build.py
 
 `tools/build.py` copies `src/` to `dist/` and publishes the same files into `docs/` for GitHub Pages (`/docs` on `main`). GitHub Actions YAML lives in `tools/github-workflows/` until a token with the `workflow` scope can copy it to `.github/workflows/`.
 
-Live site (after Pages is enabled): https://danhash.github.io/onebox/
-
 ## Layout
 
 | Path | Role |
