@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Onebox: paste a URL, tracking number, email, color, CIDR, METAR, or math. Get the answer. Copies the result when you allow clipboard access."
+    />
+    <meta http-equiv="Permissions-Policy" content="clipboard-read=*, clipboard-write=*" />
+    <title>Onebox</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="brand">
+        <h1>Onebox</h1>
+        <div class="clip-bar">
+          <span id="clip-status">clipboard</span>
+          <button type="button" id="clip-btn">Allow clipboard</button>
+        </div>
+      </div>
+      <label class="sr-only" for="q">Paste anything</label>
+      <textarea
+        id="q"
+        rows="3"
+        autofocus
+        spellcheck="false"
+        autocapitalize="off"
+        autocomplete="off"
+        placeholder="Paste anything"
+      ></textarea>
+      <p id="hint">
+        URLs (tracking params stripped), recursive URL-decode, FedEx/UPS/USPS/DHL,
+        Gravatar, RGB/CMYK, CIDR, METAR, math. Paste once: the result can go
+        straight back to your clipboard.
+      </p>
+      <section id="results" hidden></section>
+      <p class="foot">
+        Local transforms, no account. Network only for Gravatar images and live METAR.
+        <kbd>Ctrl</kbd>+<kbd>Enter</kbd> copies the top result.
+        Run via <code>python tools/serve.py</code> so Firefox will grant clipboard.
+      </p>
+    </main>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <style>
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+      }
+    </style>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
