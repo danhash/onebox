@@ -1,0 +1,21 @@
+[project]
+name = "onebox"
+version = "0.1.0"
+description = "Paste anything: math, tracking, Gravatar, colors, URL tools, CIDR, METAR."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "danhash" }]
+
+[project.scripts]
+onebox = "onebox.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["onebox*"]
+
+[tool.setuptools.package-data]
+onebox = ["py.typed"]
